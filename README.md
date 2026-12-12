@@ -33,7 +33,7 @@ Then open http://localhost:8000/.
 | A | from 1800 × 900 | three columns, gate chamber with four corner tiles (reference, `k = 1`) |
 | B | from 1280 wide, from 480 high | same as A, scaled by `k`; the gate chamber keeps the 1920 aspect ratio, extra width goes to the side columns; a side column that would scroll gets denser in two steps (two-column sensors, lower bars, one-line sub texts) |
 | C | 701–1279 wide, landscape | gate on the left, one panel with tabs **System · Processes · Log** on the right |
-| D | phones (up to 700 wide) and portrait tablets | one column with tabs **System · Mesh · Processes · Log**; the corner tiles become a 2 × 2 grid under the gate |
+| D | phones (up to 700 wide) and every portrait screen (width < height), at any resolution | one column with tabs **System · Mesh · Processes · Log**; the corner tiles become a 2 × 2 grid under the gate |
 
 ## Panels
 
