@@ -55,6 +55,7 @@ Then open http://localhost:8000/.
 | B: 1366 × 768 | ![](screenshots/atlantis-1366x768.png) | ![](screenshots/oasis-1366x768.png) |
 | C: 1024 × 768 | ![](screenshots/atlantis-1024x768.png) | ![](screenshots/oasis-1024x768.png) |
 | D: phone | ![](screenshots/atlantis-mobile-450x844.png) | ![](screenshots/oasis-mobile-450x844.png) |
+| D: portrait 1080 × 1920 | ![](screenshots/atlantis-portrait-1080x1920.png) | ![](screenshots/oasis-portrait-1080x1920.png) |
 
 Nothing is loaded from outside: fonts and three.js ship with the page.
 
