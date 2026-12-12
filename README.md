@@ -48,4 +48,6 @@ Then open http://localhost:8000/.
 | 1366 × 768 | ![](screenshots/atlantis-1366x768.png) | ![](screenshots/oasis-1366x768.png) |
 | Phone | ![](screenshots/atlantis-mobile-450x844.png) | ![](screenshots/oasis-mobile-450x844.png) |
 
-Fonts: Orbitron, Rajdhani, Share Tech Mono (Google Fonts). three.js © three.js authors, MIT licence (`lib/three-LICENSE.txt`).
+Nothing is loaded from outside: fonts and three.js ship with the page.
+
+Fonts: Orbitron, Rajdhani, Share Tech Mono (latin subset), SIL Open Font License 1.1, in `fonts/` with their licence texts. three.js © three.js authors, MIT licence (`lib/three-LICENSE.txt`).
