@@ -1,41 +1,51 @@
 # Syfy UI
 
-Ein Science-Fiction-Kontrollraum als einzelne HTML-Datei, inspiriert von **Stargate Atlantis** und **Ready Player One (OASIS)**. Ohne Framework, ohne Build-Schritt: nur HTML, CSS, SVG, Canvas und etwas JavaScript.
+A science-fiction control room as a single HTML page, inspired by **Stargate Atlantis** and **Ready Player One (OASIS)**. No framework, no build step: HTML, CSS, SVG, a little JavaScript and a small three.js bundle for the 3D city.
+
+This is the monitor page of [ArcadeOS](https://github.com/tbuuol/monOS). It reads the device state from `status.json`; the repo ships a demo snapshot, so the page runs on its own.
 
 ![Atlantis](screenshots/atlantis-1920x1080.png)
 ![OASIS](screenshots/oasis-1920x1080.png)
 
-## Starten
+## Run
 
-`index.html` im Browser öffnen. Fertig.
+The page loads `status.json` and a JavaScript module, so it needs a web server (opening the file directly does not work):
 
-- Theme-Schalter oben rechts, oder per URL: `index.html?theme=oasis` / `?theme=atlantis`
-- `prefers-reduced-motion` wird respektiert (statisches, verbundenes Tor)
+```sh
+python3 -m http.server 8000
+```
 
-## Themes
+Then open http://localhost:8000/.
 
-| Atlantis | OASIS |
-|---|---|
-| Eisblau, Türkis, Bernstein; ruhig, gläsern, Schneeflocken-Geometrie | Neon Cyan und Magenta auf Schwarz; Retro-Horizontgitter, härtere Kanten |
+- Theme switch top right, or by URL: `?theme=atlantis` / `?theme=oasis`
+- `prefers-reduced-motion` is respected (static, connected gate)
+- Demo mode: a `status.json` with `"demo": true` is a fixed snapshot; the page keeps the clock, load and graphs moving by itself. Without that flag the page shows exactly what the device reports.
 
 ## Layout
 
-- `html, body` sind fest `100dvw × 100dvh` mit `overflow: hidden`: die Seite scrollt nie, nur Panels intern.
-- Desktop/Laptop: Kopfleiste, linkes und rechtes Panel, Stargate-/Radar-Ring in der Mitte, Laufband unten.
-- Handy (≤ 700 px): Seitenpanels werden zu Tabs.
+- `html, body` are fixed at `100dvw × 100dvh` with `overflow: hidden`: the page never scrolls, only panels scroll inside.
+- **1920 × 1080 and larger:** a control-room layout with interlocking frames. Header and footer reach into the chamfered corners of the side panels, and four tiles sit in the corners of the gate chamber. The frames are computed in JavaScript as polygons and applied via `clip-path`, and the outlines are drawn as one SVG overlay.
+- **Smaller desktops and laptops:** header, left and right panel, gate in the middle, ticker at the bottom.
+- **Phones (≤ 700 px):** side panels become tabs.
 
-## Leistung
+## Panels
 
-- Alles, was sich bewegt, läuft als **CSS-Animation auf einer eigenen Ebene** (Bögen, Glyphenring, Radarstrahl, Radarpunkte, Wellen, Karten-Strahl, Lebenszeichen, Kurve): das dreht die Grafikkarte, ohne neu zu malen. Es gibt keine Bild-für-Bild-Schleife in JavaScript; JS zieht nur zweimal pro Sekunde nach, was sich geändert hat.
-- Der Hintergrund ist statisch (gezeichnet nur bei Größen- oder Theme-Wechsel): unter den Glas-Panels (`backdrop-filter`) würde jedes neue Hintergrundbild alle Panels neu weichzeichnen.
-- Gemessen in Firefox: vorher 8–10, jetzt 21–22 Bilder/s.
-- Zum Eingrenzen einzelne Effekte abschalten: `index.html?x=noblur,noscan,noclip,nocss`.
+- **Gate:** 39 glyphs, 9 chevrons. Every chevron that lights up is a live mesh link; the radar inside shows the links.
+- **3D city (Processes):** an Atlantis-style city in three.js. Processes are dots that move between rooms: they ride the lifts slowly, stay in a room for a while, and some work in the gate room at the top of the central tower. It has a soft glow (bloom, 4× multisampling) and a faint metallic sheen.
+- **Performance, Sensors, Services, Chains, Network traffic, Staking, Log**: live values from `status.json`.
+
+## Performance
+
+- The 3D city renders at most 30 frames per second. It pauses when the tab or panel is hidden.
+- Without WebGL, or with `?x=no3d`, the city falls back to a 2D map.
+- Everything else that moves runs as **CSS animation on its own layer**: the GPU turns it without repainting. JavaScript only updates what changed, when new data arrives.
+- To isolate effects: `?x=noblur,noscan,noclip,nocss,no3d`.
 
 ## Screenshots
 
 | | Atlantis | OASIS |
 |---|---|---|
 | 1366 × 768 | ![](screenshots/atlantis-1366x768.png) | ![](screenshots/oasis-1366x768.png) |
-| 390 × 844 | ![](screenshots/atlantis-mobile-390x844.png) | ![](screenshots/oasis-mobile-390x844.png) |
+| Phone | ![](screenshots/atlantis-mobile-450x844.png) | ![](screenshots/oasis-mobile-450x844.png) |
 
-Schriften: Orbitron, Rajdhani, Share Tech Mono (Google Fonts).
+Fonts: Orbitron, Rajdhani, Share Tech Mono (Google Fonts). three.js © three.js authors, MIT licence (`lib/three-LICENSE.txt`).
