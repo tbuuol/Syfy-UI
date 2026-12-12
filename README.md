@@ -24,9 +24,16 @@ Then open http://localhost:8000/.
 ## Layout
 
 - `html, body` are fixed at `100dvw × 100dvh` with `overflow: hidden`: the page never scrolls, only panels scroll inside.
-- **1920 × 1080 and larger:** a control-room layout with interlocking frames. Header and footer reach into the chamfered corners of the side panels, and four tiles sit in the corners of the gate chamber. The frames are computed in JavaScript as polygons and applied via `clip-path`, and the outlines are drawn as one SVG overlay.
-- **Smaller desktops and laptops:** header, left and right panel, gate in the middle, ticker at the bottom.
-- **Phones (≤ 700 px):** side panels become tabs.
+- One control-room look at every size: interlocking frames with chamfered corners, where header, tabs and footer reach into the chamfers of the panels next to them. The frames are computed in JavaScript as polygons from the real panel positions, applied via `clip-path`, and drawn as one SVG overlay.
+- One scale factor `k` (CSS variable `--k`) sizes fonts, frames, tiles and spacing: 1 from 1800 × 900 up, smaller below (not under 0.6). `?k=0.8` previews any scale.
+- The smaller the screen, the more compact, without big gaps:
+
+| Stage | Window | Layout |
+|---|---|---|
+| A | from 1800 × 900 | three columns, gate chamber with four corner tiles (reference, `k = 1`) |
+| B | from 1280 wide, from 480 high | same as A, scaled by `k`; the gate chamber keeps the 1920 aspect ratio, extra width goes to the side columns; a side column that would scroll gets denser in two steps (two-column sensors, lower bars, one-line sub texts) |
+| C | 701–1279 wide, landscape | gate on the left, one panel with tabs **System · Processes · Log** on the right |
+| D | phones (up to 700 wide) and portrait tablets | one column with tabs **System · Mesh · Processes · Log**; the corner tiles become a 2 × 2 grid under the gate |
 
 ## Panels
 
@@ -45,8 +52,9 @@ Then open http://localhost:8000/.
 
 | | Atlantis | OASIS |
 |---|---|---|
-| 1366 × 768 | ![](screenshots/atlantis-1366x768.png) | ![](screenshots/oasis-1366x768.png) |
-| Phone | ![](screenshots/atlantis-mobile-450x844.png) | ![](screenshots/oasis-mobile-450x844.png) |
+| B: 1366 × 768 | ![](screenshots/atlantis-1366x768.png) | ![](screenshots/oasis-1366x768.png) |
+| C: 1024 × 768 | ![](screenshots/atlantis-1024x768.png) | ![](screenshots/oasis-1024x768.png) |
+| D: phone | ![](screenshots/atlantis-mobile-450x844.png) | ![](screenshots/oasis-mobile-450x844.png) |
 
 Nothing is loaded from outside: fonts and three.js ship with the page.
 
